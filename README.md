@@ -1,6 +1,12 @@
-# Suryamuralidhar Portfolio — V3.6
+# Suryamuralidhar Portfolio — V6.7
 
 This release is based on the supplied V3.4 archive. The existing website sections, route direction, route geometry, theme selection by code, render gallery, certifications, and flipbook structure are retained.
+
+## V6.6 update
+
+- Changed the “See the work” button to use the same outlined/white `cta ghost` style as “Get in touch”.
+- Preserved its `#renders` destination and `skip-journey` behaviour.
+- No other layout, content, assets, or interactions were intentionally changed.
 
 ## Main control panel
 
@@ -183,3 +189,16 @@ Hobbies and Skills & Tools cards now share the same slower, softer hover timing 
 
 
 V5.10: Added larger floating purple previous/next page buttons around the flipbook, delegating to PDFlip native controls. Updated reader backdrop to a subtle lavender gradient. Flipbook engine and PDF assets unchanged.
+
+
+## V6.5 changes
+- Updated only the About-section action buttons: “See the work” and “Get in touch” are now separate, vertically stacked white buttons.
+- “Download CV” is the third, full-width purple button.
+- The CV download retains the filename `Suryamuralidhar-CV.pdf` and uses the existing PDF at `assets/downloads/Suryamuralidhar-CV.pdf`.
+- No other sections, assets, gallery content, flipbook behaviour, or site functionality were intentionally changed.
+
+
+## V6.7 update
+- Corrected the About-section “See the work” button by assigning it the exact same `abtn ghost` classes as “Get in touch”.
+- Preserved the `#renders` destination.
+- No other intentional design or functionality changes.

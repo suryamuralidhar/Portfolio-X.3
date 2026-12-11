@@ -7535,3 +7535,50 @@ body.render-lightbox-open{overflow:hidden}
     font-size: .8rem;
   }
 }
+
+/* V6.5 — About actions: clear, vertically stacked CTA hierarchy. */
+.about .abtns {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: .72rem;
+    width: min(100%, 360px);
+}
+.about .abtns > .abtn {
+    box-sizing: border-box;
+    min-height: 48px;
+    justify-content: center;
+    width: auto;
+    min-width: 205px;
+    background: #FFFFFF;
+    color: #7040DB;
+    border: 1px solid rgba(112,64,219,.22);
+    box-shadow: 0 5px 16px rgba(48,31,89,.06);
+}
+.about .abtns > .abtn:hover {
+    background: #F7F3FF;
+    color: #5E32C4;
+    border-color: rgba(112,64,219,.42);
+    box-shadow: 0 9px 22px rgba(48,31,89,.10);
+}
+.about .abtns > .abtn.cv-download {
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+    margin-top: .12rem;
+    background: #7040DB;
+    color: #FFFFFF;
+    border-color: #7040DB;
+    box-shadow: 0 8px 20px -12px rgba(112,64,219,.58);
+}
+.about .abtns > .abtn.cv-download:hover {
+    background: #5E32C4;
+    color: #FFFFFF;
+    border-color: #5E32C4;
+    box-shadow: 0 12px 24px -12px rgba(94,50,196,.65);
+}
+@media (max-width: 520px) {
+    .about .abtns { width: 100%; max-width: 360px; }
+    .about .abtns > .abtn:not(.cv-download) { width: 100%; }
+}
