@@ -1,8 +1,0 @@
-ADD YOUR IMAGES IN THIS FOLDER ONLY
-
-1. Add/replace cover.jpg (the project card image).
-2. Add render-01.jpg, render-02.jpg, render-03.jpg, etc.
-3. Use sequential numbering with two digits. Supported formats: .jpg, .jpeg, .png, .webp.
-4. No HTML or JavaScript editing is required.
-
-The gallery checks render-01 through render-30 and automatically skips files that are not present.
