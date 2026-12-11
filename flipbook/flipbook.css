@@ -269,3 +269,31 @@ html,body{background:var(--bg)}
   .book-side-nav{background:rgba(100,62,220,.94);box-shadow:0 8px 22px rgba(91,58,210,.24)}
 }
 @media(prefers-reduced-motion:reduce){.book-side-nav,.book-side-nav svg{transition:none!important}}
+
+
+/* V6.3 — neutral PDF page presentation.
+   Keep the PDF's own pixel colours untouched; remove decorative page tint/shading
+   so the document reads cleanly against a plain white paper surface. */
+#portfolio-book .pdflip-page,
+#portfolio-book .pdflip-face,
+#portfolio-book .pdflip-page-content,
+#portfolio-book .pdflip-page-canvas {
+  background-color: #fff !important;
+  filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+#portfolio-book .pdflip-page-canvas {
+  display: block;
+  image-rendering: auto;
+}
+#portfolio-book .pdflip-book.is-double .pdflip-page:not(.is-empty)::after {
+  background: none !important;
+}
+#portfolio-book .pdflip-shade-gradient,
+#portfolio-book .pdflip-turn-back-wrap {
+  filter: none !important;
+}
+#portfolio-book .pdflip-hard-leaf .pdflip-face::after {
+  display: none !important;
+}

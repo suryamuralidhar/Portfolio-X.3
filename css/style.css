@@ -7354,3 +7354,164 @@ body.render-lightbox-open{overflow:hidden}
   .hobby-card, .hobby-card:before, #skills .tk, #skills .tk:before,
   .hobby-card *, #skills .tk * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* ================= V6.2 — JOURNEY LAYOUT FOR 110%+ BROWSER ZOOM =================
+   Keep the 100% desktop composition unchanged. At shorter effective viewports
+   (commonly caused by 110%/125%/150% browser zoom), fit the complete map into the
+   sticky panel instead of allowing its intrinsic SVG height to be clipped.
+*/
+@media screen and (min-width: 621px) and (max-height: 940px) {
+  .journey-sticky {
+    padding-top: clamp(4.15rem, 8vh, 5rem);
+    padding-bottom: 1.65rem;
+  }
+
+  .journey-heading {
+    margin-bottom: .25rem;
+  }
+
+  .journey-heading .journey-kicker {
+    margin-bottom: .15rem;
+    font-size: .62rem;
+  }
+
+  .journey-heading h2 {
+    font-size: clamp(1.55rem, 2.6vw, 2.35rem);
+  }
+
+  .journey-heading p {
+    font-size: .78rem;
+  }
+
+  .journey-layout {
+    min-height: 0;
+    gap: clamp(.9rem, 2.2vw, 2rem);
+    align-items: stretch;
+  }
+
+  .road-map {
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* The SVG has an 800:900 viewBox and an inline height:auto.
+     Override that intrinsic sizing only in compact viewports so the whole
+     illustration (including the start/end markers) fits without cropping. */
+  .road-map .journey-road {
+    display: block;
+    width: auto !important;
+    height: 100% !important;
+    max-width: 100%;
+    max-height: 100%;
+    aspect-ratio: 8 / 9;
+    object-fit: contain;
+    flex: 0 1 auto;
+  }
+
+  .journey-stops {
+    min-height: 0;
+    padding: .1rem 0;
+    justify-content: space-evenly;
+  }
+
+  .journey-stop {
+    padding: .48rem .7rem .52rem .6rem;
+    gap: .65rem;
+    border-radius: 13px;
+  }
+
+  .journey-stop-index {
+    width: 31px;
+    height: 31px;
+    font-size: .66rem;
+  }
+
+  .journey-stop-year {
+    font-size: .61rem;
+  }
+
+  .journey-stop h3 {
+    font-size: clamp(.9rem, 1.15vw, 1.12rem);
+    margin: .12rem 0 .18rem;
+  }
+
+  .journey-stop p {
+    font-size: clamp(.66rem, .76vw, .76rem);
+    line-height: 1.35;
+  }
+
+  .journey-scroll-hint {
+    bottom: .55rem;
+    font-size: .52rem;
+  }
+
+  .journey-progress-label {
+    bottom: .48rem;
+    font-size: .88rem;
+  }
+
+  .road-start-label,
+  .road-end-label {
+    font-size: .58rem;
+    padding: .28rem .58rem;
+  }
+}
+
+/* Extra-short laptop viewports / stronger browser zoom. Keep the map fully
+   visible and let the timeline use slightly denser spacing. */
+@media screen and (min-width: 621px) and (max-height: 700px) {
+  .journey-sticky {
+    padding-top: 3.85rem;
+    padding-bottom: 1.35rem;
+  }
+
+  .journey-heading .journey-kicker {
+    font-size: .56rem;
+  }
+
+  .journey-heading h2 {
+    font-size: clamp(1.4rem, 2.25vw, 2rem);
+  }
+
+  .journey-heading p {
+    font-size: .72rem;
+  }
+
+  .journey-stop {
+    padding: .34rem .55rem .38rem .5rem;
+    gap: .5rem;
+  }
+
+  .journey-stop-index {
+    width: 27px;
+    height: 27px;
+    font-size: .6rem;
+  }
+
+  .journey-stop-year {
+    font-size: .55rem;
+  }
+
+  .journey-stop h3 {
+    font-size: clamp(.82rem, 1vw, 1rem);
+  }
+
+  .journey-stop p {
+    font-size: .63rem;
+    line-height: 1.28;
+  }
+
+  .journey-scroll-hint {
+    bottom: .35rem;
+    font-size: .47rem;
+  }
+
+  .journey-progress-label {
+    bottom: .3rem;
+    font-size: .8rem;
+  }
+}
