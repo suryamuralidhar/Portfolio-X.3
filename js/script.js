@@ -196,7 +196,7 @@
                                 requestAnimationFrame(st)
                         }
                         if (matchMedia('(prefers-reduced-motion:reduce)').matches) {
-                            b.textContent = n + (b.dataset.suffix || '');
+                            b.textContent = n + (b.dataset.suffix || ''); + (b.dataset.suffix || '');
                         } else {
                             requestAnimationFrame(st)
                         }
