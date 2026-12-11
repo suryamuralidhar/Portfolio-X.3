@@ -191,12 +191,12 @@
                                 t0 = t;
                             var p = Math.min((t - t0) / 1800, 1)
                               , v = Math.round(n * (1 - Math.pow(1 - p, 3)));
-                            b.textContent = v;
+                            b.textContent = v + (b.dataset.suffix || '');
                             if (p < 1)
                                 requestAnimationFrame(st)
                         }
                         if (matchMedia('(prefers-reduced-motion:reduce)').matches) {
-                            b.textContent = n
+                            b.textContent = n + (b.dataset.suffix || '');
                         } else {
                             requestAnimationFrame(st)
                         }
