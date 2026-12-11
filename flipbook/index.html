@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Suryamuralidhar A L — Digital Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./flipbook.css">
+  <link rel="stylesheet" href="./engine/pdflip.css">
+  <script src="./engine/pdflip.global.js" defer></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/theme-switcher.js"></script>
+</head>
+<body class="flipbook-page">
+  <nav id="site-nav" aria-label="Main navigation">
+    <a class="brand-home" href="../index.html#top" aria-label="Return to portfolio landing page">SM</a>
+    <div class="site-nav-links">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#story">Journey</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#renders">Renders</a>
+      <a href="../index.html#work">Portfolio</a>
+      <a href="../index.html#hobbies">Hobbies</a>
+      <a href="../index.html#certs">Certifications</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main class="reader-stage" aria-label="Interactive PDF portfolio">
+    <div id="book-loading" class="loading-card" role="status" aria-live="polite">
+      <span class="loader"></span><strong>Preparing your portfolio…</strong>
+      <small>The first pages are loading. The remaining pages render as you read.</small>
+    </div>
+    <div class="book-frame">
+      <button class="book-side-nav book-side-prev" type="button" aria-label="Previous page" title="Previous page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div id="portfolio-book" class="pdflip" data-pdflip-options='{"pageMode":"auto","flipStyle":"soft","background":"transparent","controls":"prev,pageNumber,next,thumbnails,outline,search,zoomIn,zoomOut,fullscreen,close","controlsPosition":"bottom","lazy":true,"prefetch":false,"maxTextureSize":4096,"duration":650,"sound":false,"wheel":"none","download":false,"links":true,"textLayer":true}'></div>
+      <button class="book-side-nav book-side-next" type="button" aria-label="Next page" title="Next page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div id="load-error" class="error-card" hidden>
+      <strong>Unable to load the flipbook</strong>
+      <p id="error-message">Check that your PDF exists and that the site is opened through a web server.</p>
+      <button type="button" onclick="location.reload()">Retry</button>
+    </div>
+  </main>
+
+  <div class="orientation-overlay" id="orientation-overlay" role="dialog" aria-modal="true" aria-labelledby="rotate-title">
+    <div class="orientation-card">
+      <div class="rotate-icon">↻</div><p class="eyebrow">A BETTER READING EXPERIENCE</p>
+      <h2 id="rotate-title">Please rotate your phone</h2>
+      <p>This portfolio is designed as a landscape book. Turn your phone sideways for sharper, full-width architectural spreads and a more natural reading experience.</p>
+      <button id="continue-portrait" type="button">Continue anyway</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var cfg = window.SURYA_CONFIG && window.SURYA_CONFIG.flipbook || {};
+      var pdfPath = cfg.pdfPath || './assets/Portfolio.pdf';
+      var book = document.getElementById('portfolio-book');
+      var loading = document.getElementById('book-loading');
+      var error = document.getElementById('load-error');
+      var message = document.getElementById('error-message');
+
+      // The engine and its matching PDF.js runtime are served locally.
+      // PDFlip resolves pdfjs/, worker, CMaps, fonts and WASM relative to its own script.
+      book.setAttribute('data-pdflip', pdfPath);
+      book.setAttribute('data-pdflip-options', JSON.stringify({
+        pageMode: 'auto',
+        flipStyle: 'soft',
+        background: 'transparent',
+        controls: ['prev','pageNumber','next','thumbnails','outline','search','zoomIn','zoomOut','fullscreen','close'],
+        controlsPosition: 'bottom',
+        lazy: false,
+        maxTextureSize: 4096,
+        duration: 650,
+        sound: false,
+        wheel: 'none',
+        download: false,
+        links: true,
+        textLayer: true,
+        pdfjs: { disableRange: false }
+      }));
+
+      function hideLoading() {
+        if (loading) {
+          loading.classList.add('is-gone');
+          window.setTimeout(function () { loading.hidden = true; }, 300);
+        }
+        if (error) error.hidden = true;
+      }
+      function showError(text) {
+        if (loading) loading.hidden = true;
+        if (message && text) message.textContent = text;
+        if (error) error.hidden = false;
+      }
+
+      book.addEventListener('pdflip:ready', hideLoading);
+      // Side navigation delegates to PDFlip's own controls, preserving its page-turn logic.
+      var sidePrev = document.querySelector('.book-side-prev');
+      var sideNext = document.querySelector('.book-side-next');
+      if (sidePrev) sidePrev.addEventListener('click', function () {
+        var control = book.querySelector('.pdflip-button-prev');
+        if (control && !control.disabled) control.click();
+      });
+      if (sideNext) sideNext.addEventListener('click', function () {
+        var control = book.querySelector('.pdflip-button-next');
+        if (control && !control.disabled) control.click();
+      });
+      function syncSideNavigation() {
+        var prev = book.querySelector('.pdflip-button-prev');
+        var next = book.querySelector('.pdflip-button-next');
+        if (sidePrev && prev) sidePrev.disabled = !!prev.disabled || prev.getAttribute('aria-disabled') === 'true';
+        if (sideNext && next) sideNext.disabled = !!next.disabled || next.getAttribute('aria-disabled') === 'true';
+      }
+      book.addEventListener('pdflip:ready', syncSideNavigation);
+      book.addEventListener('pdflip:flip', syncSideNavigation);
+      window.setInterval(syncSideNavigation, 500);
+      book.addEventListener('pdflip:error', function (event) {
+        var detail = event.detail || {};
+        var err = detail.error || detail;
+        showError(err && err.message ? err.message :
+          'The PDF could not be opened. Check that Portfolio.pdf exists at flipbook/assets/Portfolio.pdf.');
+      });
+
+      var retry = error && error.querySelector('button');
+      if (retry) retry.onclick = function () { location.reload(); };
+
+      var overlay = document.getElementById('orientation-overlay'), dismissed = false;
+      function updateOrientation() {
+        var portrait = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+        overlay.classList.toggle('visible', portrait && !dismissed);
+      }
+      document.getElementById('continue-portrait').addEventListener('click', function () {
+        dismissed = true; overlay.classList.remove('visible');
+      });
+      window.addEventListener('orientationchange', function () { dismissed = false; updateOrientation(); });
+      window.addEventListener('resize', updateOrientation);
+      updateOrientation();
+    })();
+  </script>
+</body>
+</html>

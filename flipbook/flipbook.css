@@ -1,0 +1,271 @@
+/* V2.5 — same visual language and exact navigation structure as the main portfolio */
+:root{
+  --bg:#F3F0E8;--bg2:#D8CBB8;--ink:#292B28;--muted:#72543E;
+  --wine:#465747;--deep:#344437;--card:#F3F0E8;--line:#D8CBB8;
+  --sand:#A58A60;--olive:#858B70;--forest:#465747;--walnut:#72543E;--bronze:#A58A60;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+body{padding-top:env(safe-area-inset-top,0px)}
+/* Homepage navigation copied structurally and visually. */
+#site-nav{
+  position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem clamp(1.2rem,4vw,3rem);
+  color:var(--ink);mix-blend-mode:normal;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid color-mix(in srgb,var(--line) 85%,transparent);
+  box-shadow:0 10px 30px -22px color-mix(in srgb,var(--wine) 45%,transparent);
+  animation:navIn .7s .1s cubic-bezier(.2,.8,.2,1) backwards;
+}
+#site-nav>b{font:600 1.1rem 'Playfair Display',Georgia,serif;letter-spacing:.02em}
+.site-nav-links{display:flex;align-items:center;gap:1.4rem;font-size:.9rem}
+.site-nav-links a{text-decoration:none;color:var(--ink);position:relative;white-space:nowrap;transition:color .2s}
+.site-nav-links a:after{content:"";position:absolute;left:0;right:0;bottom:-.28rem;height:1px;background:var(--wine);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.site-nav-links a:hover{color:var(--wine)}
+.site-nav-links a:hover:after{transform:scaleX(1)}
+.theme-select{
+  appearance:none;-webkit-appearance:none;min-width:126px;max-width:150px;
+  padding:.42rem 1.65rem .42rem .72rem;border:1px solid color-mix(in srgb,var(--wine) 24%,transparent);
+  border-radius:999px;color:var(--ink);background-color:color-mix(in srgb,var(--bg) 88%,white);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23465747' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .62rem center;
+  font:600 .72rem/1.2 'DM Sans',sans-serif;letter-spacing:.015em;cursor:pointer;
+  box-shadow:0 3px 12px rgba(0,0,0,.035);transition:border-color .2s,box-shadow .2s;
+}
+.theme-select:hover,.theme-select:focus{border-color:var(--wine);box-shadow:0 5px 16px color-mix(in srgb,var(--wine) 13%,transparent)}
+.theme-select option{background:var(--bg);color:var(--ink)}
+@keyframes navIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.reader-stage{
+  position:absolute;inset:0;padding-top:calc(66px + env(safe-area-inset-top,0px));
+  display:flex;align-items:stretch;justify-content:center;min-height:0;
+  background:
+    radial-gradient(ellipse at 14% 18%,color-mix(in srgb,var(--bg2) 52%,transparent),transparent 40%),
+    radial-gradient(ellipse at 88% 84%,color-mix(in srgb,var(--sand) 12%,transparent),transparent 38%),
+    linear-gradient(120deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 76%,var(--bg2)) 52%,var(--bg) 100%);
+}
+.book-frame{width:100%;height:100%;min-height:0;position:relative;z-index:2}
+.book-frame ._df_book{width:100%;height:100%;min-height:260px;background:transparent!important}
+.df-container,.df-viewer-container,.df-book-stage{background:transparent!important}
+.df-ui-btn{color:var(--wine)!important}
+.df-ui-btn:hover{color:var(--olive)!important}
+.loading-card,.error-card{
+  position:absolute;z-index:5;left:50%;top:55%;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 28px;
+  border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg) 94%,transparent);
+  box-shadow:0 15px 50px rgba(41,43,40,.12);text-align:center;min-width:270px;
+}
+.loading-card strong,.error-card strong{font:17px 'Playfair Display',Georgia,serif}
+.error-card p{font-size:12px;color:var(--muted);line-height:1.6}
+.loader{width:26px;height:26px;border:2px solid var(--line);border-top-color:var(--olive);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-card.is-gone{opacity:0;pointer-events:none;transition:opacity .45s}
+.error-card button,.orientation-card button{border:0;border-radius:24px;padding:11px 20px;background:var(--wine);color:var(--bg);letter-spacing:.5px;cursor:pointer}
+.orientation-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(41,43,40,.88);align-items:center;justify-content:center;padding:24px}
+.orientation-overlay.visible{display:flex}
+.orientation-card{max-width:360px;text-align:center;background:var(--bg);border-radius:18px;padding:30px 26px;box-shadow:0 24px 80px #0005}
+.orientation-card h2{font:27px 'Playfair Display',Georgia,serif;margin:12px 0}
+.orientation-card p:not(.eyebrow){font:14px/1.7 'DM Sans',sans-serif;color:var(--muted)}
+.eyebrow{font-size:9px;letter-spacing:2.2px;color:var(--sand);font-weight:600}
+.rotate-icon{font-size:38px;color:var(--olive);margin-bottom:12px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+  #site-nav{padding:.72rem 1rem}
+  .site-nav-links{gap:.62rem;font-size:.72rem}
+  .site-nav-links a:not(:first-of-type):not(:last-of-type){display:none}
+  .theme-select{min-width:104px;max-width:112px;padding:.38rem 1.35rem .38rem .55rem;font-size:.65rem}
+  .reader-stage{padding-top:calc(54px + env(safe-area-inset-top,0px))}
+  .book-frame ._df_book{min-height:220px}
+}
+@media(prefers-reduced-motion:reduce){#site-nav{animation:none}}
+
+
+/* V2.8 — shared, stable portfolio navbar on the flipbook page. */
+#site-nav{position:fixed!important;top:env(safe-area-inset-top,0px)!important;left:0!important;right:0!important;z-index:50!important;display:flex!important;justify-content:space-between!important;align-items:center!important;padding:1rem clamp(1.2rem,4vw,3rem)!important;color:var(--ink)!important;mix-blend-mode:normal!important;background:color-mix(in srgb,var(--bg) 90%,transparent)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;border-bottom:1px solid color-mix(in srgb,var(--line) 85%,transparent)!important;box-shadow:0 10px 30px -22px color-mix(in srgb,var(--wine) 40%,transparent)!important;animation:none!important;transition:none!important;font-style:normal!important}
+#site-nav .brand-home{font:600 1.1rem 'Playfair Display',Georgia,serif!important;letter-spacing:.02em!important;text-decoration:none!important;color:var(--ink)!important;font-style:normal!important;white-space:nowrap}
+#site-nav .site-nav-links{display:flex!important;align-items:center!important;gap:clamp(.55rem,1.4vw,1.4rem)!important;font:400 .9rem 'DM Sans',Arial,sans-serif!important;font-style:normal!important}
+#site-nav .site-nav-links a{font:400 .9rem 'DM Sans',Arial,sans-serif!important;font-style:normal!important;color:var(--ink)!important;text-decoration:none!important;white-space:nowrap}
+#site-nav .site-nav-links a:hover{color:var(--wine)!important}
+#site-nav .flipbook-home-link{font-weight:700!important;color:var(--wine)!important}
+#site-nav .theme-select{font-family:'DM Sans',Arial,sans-serif!important;font-style:normal!important}
+@media(max-width:1050px){#site-nav .site-nav-links{gap:.65rem!important}#site-nav .site-nav-links a{font-size:.76rem!important}#site-nav .site-nav-links a:nth-of-type(n+4){display:none!important}}
+@media(max-width:760px){#site-nav{padding:.72rem 1rem!important}#site-nav .site-nav-links{gap:.55rem!important}#site-nav .site-nav-links a{display:none!important}#site-nav .site-nav-links .flipbook-home-link{display:inline!important;font-size:.72rem!important}#site-nav .theme-select{min-width:104px;max-width:112px;padding:.38rem 1.35rem .38rem .55rem;font-size:.65rem}}
+/* Keep DearFlip's own page-level loader visible only until the book is ready. */
+.df-container .df-loading-icon{animation:dfSpin .8s linear infinite}
+@keyframes dfSpin{to{transform:rotate(360deg)}}
+
+
+
+/* V5.2 — PDFlip canvas pages retain source PDF colours; no page tint or artificial theme. */
+html,body{background:var(--bg)}
+.reader-stage{background:transparent!important}
+.book-frame{width:100%;height:100%;min-height:0;position:relative;z-index:2;background:transparent}
+#portfolio-book{width:100%;height:100%;min-height:260px;background:transparent!important}
+#portfolio-book.pdflip{--pdflip-accent:var(--wine);--pdflip-toolbar-background:rgba(255,255,255,.94);--pdflip-page-shadow:0 8px 28px rgba(30,20,45,.16)}
+#portfolio-book .pdflip-page{background:transparent}
+#load-error{z-index:20}
+#book-loading small{max-width:280px;font-size:12px;line-height:1.5;color:var(--muted)}
+
+/* V5.5 — match the homepage floating studio navbar exactly. */
+#site-nav{
+  position:fixed!important;
+  top:max(10px,env(safe-area-inset-top,10px))!important;
+  left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;
+  width:min(1220px,calc(100% - 20px))!important;
+  min-height:52px!important;
+  padding:7px 10px 7px 12px!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.8)!important;
+  border:1px solid rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%)!important;
+  backdrop-filter:blur(22px) saturate(180%)!important;
+  box-shadow:0 18px 44px -18px rgba(24,15,56,.24),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  z-index:90!important;
+  display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:8px!important;
+  flex-wrap:nowrap!important;
+  animation:none!important;
+}
+#site-nav .brand-home{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:36px!important;height:36px!important;min-width:36px!important;
+  padding:0!important;border-radius:50%!important;
+  background:var(--accent,#6a3ee6)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:600 .9rem/1 'Playfair Display',Georgia,serif!important;
+  letter-spacing:.04em!important;text-decoration:none!important;
+  flex:0 0 36px!important;white-space:nowrap!important;
+  box-shadow:0 8px 18px -6px rgba(106,62,230,.55)!important;
+  opacity:1!important;visibility:visible!important;
+}
+#site-nav .brand-home:hover{transform:scale(1.08) rotate(-4deg)!important}
+#site-nav .site-nav-links{
+  display:flex!important;align-items:center!important;gap:2px!important;
+  flex:1 1 auto!important;min-width:0!important;
+  padding:2px 4px!important;margin:0!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  flex-wrap:nowrap!important;scrollbar-width:none!important;
+  -ms-overflow-style:none!important;-webkit-overflow-scrolling:touch!important;
+  font:400 .85rem 'DM Sans',Arial,sans-serif!important;
+}
+#site-nav .site-nav-links::-webkit-scrollbar{display:none!important}
+#site-nav .site-nav-links a{
+  display:inline-flex!important;align-items:center!important;
+  flex:0 0 auto!important;padding:6px 11px!important;
+  border-radius:999px!important;white-space:nowrap!important;
+  color:var(--ink,#1b152a)!important;
+  font:500 clamp(.75rem,1.1vw,.85rem)/1.2 'DM Sans',Arial,sans-serif!important;
+  text-decoration:none!important;transition:background .25s ease,color .25s ease,transform .25s ease!important;
+}
+#site-nav .site-nav-links a:hover,
+#site-nav .site-nav-links a.active{
+  background:rgba(106,62,230,.12)!important;color:var(--accent,#6a3ee6)!important;
+}
+#site-nav .site-nav-links .flipbook-home-link{font-weight:500!important;color:var(--ink,#1b152a)!important}
+@media(max-width:760px){
+  #site-nav{top:max(8px,env(safe-area-inset-top,8px))!important;width:calc(100% - 16px)!important;padding:6px 8px!important}
+  #site-nav .brand-home{width:32px!important;height:32px!important;min-width:32px!important;flex-basis:32px!important;font-size:.8rem!important}
+  #site-nav .site-nav-links{gap:1px!important}
+  #site-nav .site-nav-links a{padding:6px 9px!important;font-size:.72rem!important}
+}
+/* Keep the reader clear of the floating navbar; no flipbook engine/layout changes. */
+.reader-stage{padding-top:calc(72px + env(safe-area-inset-top,0px))!important}
+@media(max-width:760px){.reader-stage{padding-top:calc(58px + env(safe-area-inset-top,0px))!important}}
+
+
+/* V5.6 — pixel-matched homepage navigation for the flipbook page.
+   Keep the reader engine/layout untouched; only the shared site navbar is styled here. */
+#site-nav{
+  position:fixed!important;top:max(10px,env(safe-area-inset-top,10px))!important;
+  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  width:min(1220px,calc(100% - 20px))!important;min-height:52px!important;
+  padding:7px 10px 7px 12px!important;border-radius:999px!important;
+  background:rgba(255,255,255,.8)!important;border:1px solid rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%)!important;
+  backdrop-filter:blur(22px) saturate(180%)!important;
+  box-shadow:0 18px 44px -18px rgba(24,15,56,.24),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  z-index:90!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:8px!important;flex-wrap:nowrap!important;
+  color:#29213f!important;animation:none!important;
+}
+#site-nav .brand-home{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 36px!important;width:36px!important;height:36px!important;min-width:36px!important;
+  border-radius:50%!important;background:#6a3ee6!important;background-color:#6a3ee6!important;
+  color:#fff!important;font:600 .9rem/1 'Playfair Display',Georgia,serif!important;
+  letter-spacing:.04em!important;text-decoration:none!important;
+  box-shadow:0 8px 18px -6px rgba(106,62,230,.55)!important;
+}
+#site-nav .site-nav-links{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  gap:2px!important;flex:1 1 auto!important;min-width:0!important;padding:2px 4px!important;
+  overflow-x:auto!important;flex-wrap:nowrap!important;scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+  font:400 clamp(.75rem,1.1vw,.85rem)/1.2 'DM Sans',Arial,sans-serif!important;
+}
+#site-nav .site-nav-links::-webkit-scrollbar{display:none!important}
+#site-nav .site-nav-links a{
+  display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;
+  padding:6px 11px!important;border-radius:999px!important;color:#29213f!important;
+  font:500 clamp(.75rem,1.1vw,.85rem)/1.2 'DM Sans',Arial,sans-serif!important;
+  text-decoration:none!important;white-space:nowrap!important;
+  transition:background .25s ease,color .25s ease,transform .25s ease!important;
+}
+#site-nav .site-nav-links a:hover,#site-nav .site-nav-links a:focus-visible{
+  background:rgba(106,62,230,.12)!important;color:#6a3ee6!important;
+}
+@media(max-width:760px){
+  #site-nav{width:calc(100% - 16px)!important;padding:6px 8px!important}
+  #site-nav .brand-home{width:32px!important;height:32px!important;flex-basis:32px!important;font-size:.82rem!important}
+  #site-nav .site-nav-links a{padding:5px 10px!important;font-size:.76rem!important}
+}
+
+
+/* V6.0 — prominent, soft floating page-turn controls and a calm lavender reader stage. */
+.reader-stage{
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(210,190,255,.38),transparent 42%),
+    radial-gradient(ellipse at 88% 82%,rgba(185,205,255,.32),transparent 40%),
+    linear-gradient(135deg,#f7f3ff 0%,#eee8ff 48%,#f5f0ff 100%)!important;
+}
+.book-frame{
+  --book-nav-size:clamp(54px,5.2vw,72px);
+}
+/* The custom side buttons use PDFlip's own toolbar actions, so page-turn logic stays native. */
+#portfolio-book .pdflip-button-prev,
+#portfolio-book .pdflip-button-next{display:none!important}
+.book-side-nav{
+  position:absolute;top:50%;z-index:30;
+  width:var(--book-nav-size);height:var(--book-nav-size);
+  display:grid;place-items:center;padding:0;
+  border:1px solid rgba(255,255,255,.92);border-radius:50%;
+  color:#fff;background:linear-gradient(140deg,#7045ec 0%,#5630d7 55%,#399fe9 100%);
+  box-shadow:0 12px 30px rgba(91,58,210,.24),inset 0 1px 0 rgba(255,255,255,.35);
+  cursor:pointer;
+  transform:translateY(-50%);
+  transition:transform .42s cubic-bezier(.2,.75,.25,1),box-shadow .42s ease,filter .42s ease,opacity .3s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.book-side-prev{left:clamp(12px,3.1vw,46px)}
+.book-side-next{right:clamp(12px,3.1vw,46px)}
+.book-side-nav svg{width:clamp(23px,2.2vw,30px);height:clamp(23px,2.2vw,30px);fill:none;stroke:currentColor;stroke-width:2.15;stroke-linecap:round;stroke-linejoin:round;transition:transform .42s cubic-bezier(.2,.75,.25,1)}
+.book-side-prev:hover{transform:translateY(-50%) scale(1.075);box-shadow:0 17px 38px rgba(91,58,210,.32),inset 0 1px 0 rgba(255,255,255,.4);filter:saturate(1.08)}
+.book-side-next:hover{transform:translateY(-50%) scale(1.075);box-shadow:0 17px 38px rgba(91,58,210,.32),inset 0 1px 0 rgba(255,255,255,.4);filter:saturate(1.08)}
+.book-side-prev:hover svg{transform:translateX(-2px)}
+.book-side-next:hover svg{transform:translateX(2px)}
+.book-side-nav:active{transform:translateY(-50%) scale(.96)}
+.book-side-nav:focus-visible{outline:3px solid rgba(106,62,230,.32);outline-offset:5px}
+.book-side-nav:disabled{opacity:.32;cursor:default;filter:grayscale(.25);box-shadow:none}
+.book-side-nav:disabled:hover{transform:translateY(-50%)}
+@media(max-width:900px){
+  .book-frame{--book-nav-size:54px}
+  .book-side-prev{left:10px}.book-side-next{right:10px}
+}
+@media(max-width:760px){
+  .book-frame{--book-nav-size:46px}
+  .book-side-prev{left:7px}.book-side-next{right:7px}
+  .book-side-nav{background:rgba(100,62,220,.94);box-shadow:0 8px 22px rgba(91,58,210,.24)}
+}
+@media(prefers-reduced-motion:reduce){.book-side-nav,.book-side-nav svg{transition:none!important}}

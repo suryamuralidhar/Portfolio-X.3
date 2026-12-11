@@ -1,0 +1,10 @@
+<IfModule mod_headers.c>
+  <FilesMatch "\.pdf$">
+    Header set Accept-Ranges "bytes"
+    Header unset Content-Encoding
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  SetEnvIfNoCase Request_URI "\.pdf$" no-gzip dont-vary
+</IfModule>
