@@ -4381,6 +4381,26 @@
                 color: var(--bg)
             }
 
+            /* About section CV download: distinct purple accent */
+            .abtn.cv-download {
+                background: #7040DB;
+                border-color: #7040DB;
+                color: #FFFFFF;
+                box-shadow: 0 8px 20px -12px rgba(112,64,219,.58)
+            }
+
+            .abtn.cv-download:hover {
+                background: #5E32C4;
+                border-color: #5E32C4;
+                color: #FFFFFF;
+                box-shadow: 0 12px 24px -12px rgba(94,50,196,.65)
+            }
+
+            .abtn.cv-download:focus-visible {
+                outline: 3px solid rgba(112,64,219,.3);
+                outline-offset: 3px
+            }
+
             .qf {
                 max-width: none!important;
                 margin-top: 0!important
